@@ -99,7 +99,7 @@ const ADJ: &[&str] = &[
 ];
 const NOUN: &[&str] = &[
     "anvil", "beacon", "cinder", "delta", "engine", "falcon", "garnet", "harbor", "island",
-    "junction", "kestrel", "lantern", "meadow", "nebula", "orbit", "prism", "quarry", "relay",
+    "junction", "kestrel", "lantern", "meadow", "pylon", "orbit", "prism", "quarry", "relay",
     "summit", "turbine", "union", "vector", "willow", "yard", "zenith", "arc", "basin", "canyon",
     "dynamo", "ember", "forge", "grove",
 ];
@@ -125,6 +125,82 @@ const THINGS: &[&str] = &[
     "rate limiting",
     "the search index",
 ];
+
+/// The title prefixes a stand-in may keep: conventional-commit types and log levels.
+/// Any other prefix (a product, a component, a ticket, a document) is a private word.
+const KEEP_TYPES: &[&str] = &[
+    "feat", "fix", "chore", "ci", "docs", "build", "deps", "deps-dev", "test", "tests", "refactor",
+    "perf", "style", "release", "revert", "merge", "wip", "infra", "error", "warning", "warn",
+    "fail", "failed", "fatal", "panic",
+];
+/// Conventional-commit scopes generic enough to keep; any other scope is dropped.
+const KEEP_SCOPES: &[&str] = &[
+    "deps",
+    "deps-dev",
+    "ci",
+    "test",
+    "tests",
+    "docs",
+    "security",
+    "release",
+    "ui",
+    "api",
+    "auth",
+    "build",
+    "deploy",
+    "frontend",
+    "backend",
+    "web",
+    "config",
+    "cli",
+    "mobile",
+    "db",
+    "docker",
+    "logging",
+    "runtime",
+    "worker",
+    "tools",
+    "scripts",
+    "theme",
+    "layout",
+    "sync",
+    "network",
+    "telemetry",
+    "store",
+    "session",
+    "env",
+    "schedule",
+    "scheduler",
+    "ts",
+    "shell",
+    "manifest",
+    "onboarding",
+    "readme",
+    "macos",
+    "windows",
+    "linux",
+    "lint",
+    "e2e",
+];
+
+/// `feat(billing-engine)!` → `feat!`, `fix(deps)` → `fix(deps)`, `Billing` → none.
+fn safe_prefix(p: &str) -> Option<String> {
+    let bang = if p.ends_with('!') { "!" } else { "" };
+    let core = p.trim_end_matches('!');
+    let (ty, scope) = match core.find('(') {
+        Some(i) if core.ends_with(')') => (&core[..i], Some(&core[i + 1..core.len() - 1])),
+        Some(_) => return None,
+        None => (core, None),
+    };
+    if !KEEP_TYPES.contains(&ty.to_ascii_lowercase().as_str()) {
+        return None;
+    }
+    let scope = scope
+        .filter(|s| KEEP_SCOPES.contains(&s.to_ascii_lowercase().as_str()))
+        .map(|s| format!("({s})"))
+        .unwrap_or_default();
+    Some(format!("{ty}{scope}{bang}"))
+}
 
 fn h(s: &str) -> u64 {
     // FNV-1a: stable across runs and platforms.
@@ -499,7 +575,7 @@ impl Sanitizer {
         if self.is_public(repo) || title.is_empty() {
             return title.to_string();
         }
-        // Keep a conventional-commit prefix and a trailing (#123); replace the words.
+        // Keep a generic conventional-commit prefix and a trailing (#123); replace the words.
         let seed = h(title);
         let prefix = title
             .split_once(':')
@@ -508,7 +584,8 @@ impl Sanitizer {
                     && p.chars()
                         .all(|c| c.is_ascii_alphanumeric() || "()-_!/.".contains(c))
             })
-            .map(|(p, _)| format!("{}: ", self.scrub_names(p)))
+            .and_then(|(p, _)| safe_prefix(p))
+            .map(|p| format!("{p}: "))
             .unwrap_or_default();
         let pr = title
             .rfind("(#")
@@ -1425,6 +1502,25 @@ mod tests {
             assert!(check_clean(ok.as_bytes()).is_ok(), "{ok}");
         }
         assert!(c.check_clean(b"https://ci.dev.example.com/x").is_ok());
+    }
+
+    #[test]
+    fn private_titles_keep_only_generic_prefixes() {
+        let mut s = Sanitizer::new(BTreeSet::new());
+        let t = |s: &mut Sanitizer, x: &str| s.title(x, "acme/secret");
+        assert!(t(&mut s, "fix(deps): bump serde (#12)").starts_with("fix(deps): "));
+        assert!(t(&mut s, "fix(deps): bump serde (#12)").ends_with(" (#12)"));
+        assert!(t(&mut s, "feat(billing-engine)!: x").starts_with("feat!: "));
+        assert!(t(&mut s, "error: secret thing").starts_with("error: "));
+        for private in [
+            "Billing: x",
+            "hw(billing): x",
+            "dashboard(billing-overview): x",
+        ] {
+            let out = t(&mut s, private);
+            assert!(!out.to_ascii_lowercase().contains("billing"), "{out}");
+            assert!(!out.contains(':'), "{out}");
+        }
     }
 
     #[test]

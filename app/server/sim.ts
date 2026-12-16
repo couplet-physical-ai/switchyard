@@ -326,8 +326,8 @@ export class Sim {
 
   pickAuthor(main: boolean): string {
     const r = this.rng();
-    if (main) return r < 0.72 ? this.rng.pick(N.HUMANS) : r < 0.84 ? 'phi-agent[bot]' : r < 0.9 ? 'copilot-swe[bot]' : r < 0.95 ? 'autofix[bot]' : 'renovate[bot]';
-    return r < 0.75 ? this.rng.pick(N.HUMANS) : r < 0.87 ? 'renovate[bot]' : r < 0.95 ? 'phi-agent[bot]' : 'copilot-swe[bot]';
+    if (main) return r < 0.72 ? this.rng.pick(N.HUMANS) : r < 0.84 ? 'coder-agent[bot]' : r < 0.9 ? 'copilot-swe[bot]' : r < 0.95 ? 'autofix[bot]' : 'renovate[bot]';
+    return r < 0.75 ? this.rng.pick(N.HUMANS) : r < 0.87 ? 'renovate[bot]' : r < 0.95 ? 'coder-agent[bot]' : 'copilot-swe[bot]';
   }
 
   private arrival(): void {

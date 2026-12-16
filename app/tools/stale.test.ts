@@ -38,7 +38,7 @@ const phantom: Pipeline = {
 } as unknown as Pipeline;
 const real: Pipeline = {
   id: ID, lane: 'roadrunner', repo, number: 65, sha: 'b'.repeat(40), branch: 'feature-99', event: 'pull_request',
-  state: 'running', created: now - 60_000, started: now - 50_000, engine: agent.label ?? agent.id, title: 'Real PR 99', author: 'felipe',
+  state: 'running', created: now - 60_000, started: now - 50_000, engine: agent.label ?? agent.id, title: 'Real PR 99', author: 'dev-01',
   pr: 99, workflows: [{ name: 'test', state: 'running', started: now - 50_000, steps: [{ name: 'build', state: 'running', started: now - 50_000 }] }],
   url: 'https://ci.example/65',
 } as unknown as Pipeline;

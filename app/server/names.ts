@@ -13,8 +13,8 @@ export const ORGS: { id: string; count: number }[] = [
 export const FLAGSHIPS: Record<string, string[]> = {
   'Northwind-Labs': [
     'cicd', 'roster', 'atlas-desk', 'shell', 'mobile-fork', 'planner', 'access-broker', 'agent-hub', 'sim',
-    'switchyard', 'tracker', 'pipelines', 'provisioning-api', 'feedback-hub', 'reports',
-    'platform-ops', 'paper-studio', 'autofix', 'apps-template-fastapi', 'docs-site',
+    'switchyard', 'tracker', 'pipelines', 'provisioner', 'feedback-inbox', 'reports',
+    'ops-console', 'doc-studio', 'autofix', 'service-template', 'docs-site',
   ],
   'Northwind-EMS': ['plant-controller', 'cloud-fleet-api', 'cloud-fleet-web', 'fleet-gateway', 'plant-console', 'storage-driver'],
   'Northwind-Forge': ['thermal-model', 'forge-sim', 'optics-lab', 'mirror-control'],
@@ -59,11 +59,11 @@ export function repoNames(org: string, n: number, rnd: () => number, taken: Set<
 }
 
 export const HUMANS = [
-  'mira', 'tbaker', 'jcho', 'ana-r', 'dkim', 'felipe', 'sol-v', 'okafor', 'lwen', 'priya-n',
+  'mira', 'tbaker', 'jcho', 'ana-r', 'dkim', 'farah', 'sol-v', 'okafor', 'lwen', 'priya-n',
   'mhale', 'rtorres', 'quinn', 'bsato', 'emmaj', 'kpatel', 'nadia-o', 'hugo', 'zli', 'carmen-g',
   'theo', 'ivanov', 'yusuf', 'gracel', 'fern', 'oduya', 'mattk', 'reina', 'sasha', 'wbell',
 ];
-export const BOTS = ['autofix[bot]', 'renovate[bot]', 'phi-agent[bot]', 'copilot-swe[bot]'];
+export const BOTS = ['autofix[bot]', 'renovate[bot]', 'coder-agent[bot]', 'copilot-swe[bot]'];
 
 export const TEAMS = ['platform', 'ems', 'forge', 'physical-ai', 'copper', 'finance-eng', 'devex', 'data'];
 export const RUNTIMES = ['fastapi', 'fastapi', 'fastapi', 'streamlit', 'node', 'node', 'static', 'rust'];

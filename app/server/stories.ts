@@ -116,7 +116,7 @@ export function* floorSeedSteps(s: Sim): Generator<void, void, void> {
     fl.priorFlips(flaky.r.id, 'ci', 'e2e', ats, ats.map(() => rng.hex(40)).reverse(), [...ats.map((t) => t - 4 * MIN), E - 6 * HOUR - 3 * MIN]);
   }
   if (A) for (const rx of members.get(A) ?? []) if (!inCluster.has(rx)) s.storyBias.set(rx.r.id, 0.14);
-  const titles = ['bump @exowatt/ui to 4.2', 'move session lookup into useAccount', 'drop legacy id shim from api client', 'adopt shared fetcher from @exowatt/ui', 'tighten Account type'];
+  const titles = ['bump @northwind/ui to 4.2', 'move session lookup into useAccount', 'drop legacy id shim from api client', 'adopt shared fetcher from @northwind/ui', 'tighten Account type'];
   const at = (t: number) => Math.max(T0 + SEC, t);
   // each cluster repo fails (the first ~9 min before now); the first is fixed ~6 min before now
   // (a recent recovery by the time the demo opens), the others try again ~5 min before now and

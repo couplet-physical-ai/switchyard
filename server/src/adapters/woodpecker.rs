@@ -1011,8 +1011,8 @@ impl WpAdapter {
         let mut need: BTreeSet<(u64, u64)> = BTreeSet::new();
         let active_keys: BTreeSet<(u64, u64)> =
             active.iter().map(|p| (p.repo_id, p.number)).collect();
-        // A run of a repo the stream does not hear from (activated after it connected,
-        // kit-atom/kit-titan): learn its name if new, reopen the stream.
+        // A run of a repo the stream does not hear from (activated after it
+        // connected): learn its name if new, reopen the stream.
         let unknown = {
             let g = sh.lock();
             active

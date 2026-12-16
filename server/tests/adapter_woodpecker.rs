@@ -757,7 +757,7 @@ fn a_repo_the_stream_was_not_subscribed_to_reopens_it() {
     use switchyard::adapters::woodpecker::needs_resubscribe;
     let streamed: BTreeSet<u64> = [1, 2, 3].into();
     assert!(!needs_resubscribe(&streamed, [1, 3]));
-    // kit-atom activated after the stream connected: its runs never came over it.
+    // A repo activated after the stream connected: its runs never came over it.
     assert!(needs_resubscribe(&streamed, [2, 421]));
     // Not connected yet: the connect subscribes to everything.
     assert!(!needs_resubscribe(&BTreeSet::new(), [421]));

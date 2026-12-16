@@ -15,7 +15,7 @@
   },
   "platform": {
    "down": false,
-   "detail": "provisioning-api healthy",
+   "detail": "deployer healthy",
    "checked_at": "2026-11-10T19:39:00.855456Z",
    "bad_since": null,
    "changed_at": null
