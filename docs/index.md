@@ -75,4 +75,4 @@ The full language and its history: [Design language](reference/design.md) and
   [phantom and stale data](reports/incidents/2026-11-12-phantom-and-stale-data.md).
 
 The source is public: [couplet-physical-ai/switchyard](https://github.com/couplet-physical-ai/switchyard)
-(MIT).
+(Apache-2.0).

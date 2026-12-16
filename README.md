@@ -8,7 +8,7 @@ land on, with every repo's main line, every open PR and every app's health besid
 macOS app and a web app, fed by one Rust server that keeps the fleet in memory and streams deltas.
 
 [![Latest release](https://img.shields.io/github/v/release/couplet-physical-ai/switchyard?label=macOS&sort=semver)](https://github.com/couplet-physical-ai/switchyard/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-lightgrey)](LICENSE)
 
 ```sh
 brew tap couplet-physical-ai/tap && brew trust couplet-physical-ai/tap && brew install --cask switchyard && open -a Switchyard
@@ -45,4 +45,4 @@ Releasing: [packaging/RELEASING.md](packaging/RELEASING.md)
 
 Status: under construction.
 
-License: MIT.
+License: Apache-2.0.

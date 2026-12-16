@@ -2,7 +2,7 @@
 name = "switchyard-server"
 version = "0.1.0"
 edition = "2024"
-license = "MIT"
+license = "Apache-2.0"
 description = "Switchyard: the live brain of a CI/CD fleet. Ingests Woodpecker, GitHub, the cicd console and the apps platform, keeps the whole fleet in memory and streams deltas."
 repository = "https://github.com/couplet-physical-ai/switchyard"
 publish = false
